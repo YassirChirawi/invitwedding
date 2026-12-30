@@ -1,4 +1,5 @@
-# Seules la page et sa musique sont publiees
+# Seuls la page, son image de partage et sa musique sont publies
 *
 !index.html
+!apercu.jpg
 !musique.mp3
