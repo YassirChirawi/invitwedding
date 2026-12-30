@@ -3,7 +3,7 @@
  * À déployer en application Web : exécuter en tant que « Moi », accès « Tout le monde ».
  */
 
-// Remplacez par l'adresse qui doit recevoir les confirmations.
+// Adresse qui reçoit les confirmations (plusieurs possibles, séparées par une virgule).
 const DESTINATAIRE = 'VOTRE_ADRESSE_MAIL';
 const FUSEAU = 'Africa/Casablanca';
 
@@ -72,8 +72,8 @@ function doGet() {
 /** À lancer depuis l'éditeur : envoie un mail de test et déclenche la demande d'autorisation. */
 function testerEnvoiMail() {
   const r = nettoyer_({
-    prenom: 'Test', nom: 'Invité', telephone: '+212 600 000 000', presence: 'oui',
-    accompagnants: 2, message: 'Ceci est un mail de test.\nToutes nos félicitations !',
+    prenom: 'Test', nom: 'Invité', presence: 'oui',
+    accompagnants: 2,
     langue: 'fr', dateEnvoi: new Date().toISOString()
   });
   envoyerMail_(r);
@@ -106,10 +106,8 @@ function envoyerMail_(r) {
   const lignes = [
     ['Prénom', r.prenom],
     ['Nom', r.nom],
-    ['Téléphone ou WhatsApp', r.telephone || 'Non renseigné'],
     ['Présence', present ? 'Oui' : 'Non'],
     ['Accompagnants', String(r.accompagnants)],
-    ['Message', r.message || 'Aucun message'],
     ['Langue utilisée', r.langue],
     ['Envoyé le', r.date + ' (heure du Maroc)']
   ];
