@@ -13,3 +13,7 @@ Invitation web en une page, en français et en arabe, avec confirmation de prés
 4. Copiez l'URL qui se termine par `/exec` dans `CONFIG.rsvpEndpoint`.
 
 Ajoutez `?lang=ar` à l'adresse de l'invitation pour l'ouvrir directement en arabe.
+
+## Musique
+
+Déposez le morceau sous le nom `musique.mp3` à côté de `index.html`. Départ et volume : `CONFIG.musicStart` (en secondes) et `CONFIG.musicVolume`. Sans fichier, un piano doux est joué.

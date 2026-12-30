@@ -1,3 +1,4 @@
-# Seule index.html est publiee
+# Seules la page et sa musique sont publiees
 *
 !index.html
+!musique.mp3
