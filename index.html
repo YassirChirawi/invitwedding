@@ -199,10 +199,8 @@ html.locked #page{height:100vh;height:100svh;overflow:hidden}
 #regles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 #regles li{padding:16px 7px 18px;background:var(--creme);border:1px solid var(--or);border-radius:16px}
 #regles svg{width:44px;height:44px;margin:0 auto 10px}
-#regles h3{font-size:1.125rem;line-height:1.15;font-weight:600;margin-bottom:7px}
-#regles p{font-size:1.0625rem;line-height:1.28}
-[dir=rtl] #regles h3{font-weight:700;line-height:1.5}
-[dir=rtl] #regles p{line-height:1.6}
+#regles p{font-size:1.125rem;font-weight:600;line-height:1.3}
+[dir=rtl] #regles p{font-weight:400;line-height:1.6}
 
 /* ---------- 6. Date ---------- */
 #date{background:var(--creme)}
@@ -676,12 +674,9 @@ const CONFIG = {
   // Consignes : icon peut valoir "photo", "bebe" ou "retard"
   // Si vous changez l'heure du mariage, pensez aussi au texte de la troisième consigne.
   consignes: [
-    { icon: "photo",  title: { fr: "Pas de photos", ar: "ممنوع التصوير" },
-      text: { fr: "Merci de ne pas prendre de photos pendant la cérémonie.", ar: "يرجى عدم التقاط الصور أثناء الحفل." } },
-    { icon: "bebe",   title: { fr: "Pas de bébé", ar: "دون أطفال رضع" },
-      text: { fr: "Merci de venir sans bébé.", ar: "يرجى الحضور دون أطفال رضع." } },
-    { icon: "retard", title: { fr: "Pas de retard", ar: "دون تأخير" },
-      text: { fr: "Merci d’arriver à 18h00 précises.", ar: "يرجى الحضور على الساعة السادسة مساءً تمامًا." } }
+    { icon: "photo", text: { fr: "Merci de ne pas prendre de photos pendant la cérémonie.", ar: "يرجى عدم التقاط الصور أثناء الحفل." } },
+    { icon: "bebe", text: { fr: "Merci de venir sans bébé ni enfant.", ar: "يرجى الحضور دون رضّع أو أطفال." } },
+    { icon: "retard", text: { fr: "Merci d’arriver à 18h00 précises.", ar: "يرجى الحضور على الساعة السادسة مساءً تمامًا." } }
   ],
 
   // Date limite de réponse (AAAA-MM-JJ)
@@ -878,8 +873,8 @@ const ICONS={
 };
 function buildRules(){
   const len=x=>x.replace(/<(path|circle|ellipse) /g,'<$1 pathLength="1" ');
-  $("#regles").innerHTML=CONFIG.consignes.map((c,i)=>`<li class="rv" style="--dl:${i*.18}s"><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="objet" stroke="#A87632" stroke-width="2.4">${len(ICONS[c.icon]||"")}</g>${len('<path class="barre" d="M12.7 12.7L59.3 59.3" stroke="#FBF3E7" stroke-width="8"/><g stroke="#A65E3F" stroke-width="3.2"><circle class="rond" cx="36" cy="36" r="33"/><path class="barre" d="M12.7 12.7L59.3 59.3"/></g>')}</svg><h3></h3><p></p></li>`).join("");
-  $$("#regles li").forEach((e,i)=>{const c=CONFIG.consignes[i]; $("h3",e).textContent=c.title[lang]; $("p",e).textContent=c.text[lang]});
+  $("#regles").innerHTML=CONFIG.consignes.map((c,i)=>`<li class="rv" style="--dl:${i*.18}s"><svg viewBox="0 0 72 72" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="objet" stroke="#A87632" stroke-width="2.4">${len(ICONS[c.icon]||"")}</g>${len('<path class="barre" d="M12.7 12.7L59.3 59.3" stroke="#FBF3E7" stroke-width="8"/><g stroke="#A65E3F" stroke-width="3.2"><circle class="rond" cx="36" cy="36" r="33"/><path class="barre" d="M12.7 12.7L59.3 59.3"/></g>')}</svg><p></p></li>`).join("");
+  $$("#regles li").forEach((e,i)=>{const c=CONFIG.consignes[i]; $("p",e).textContent=c.text[lang]});
 }
 
 /* ================= Date ================= */
