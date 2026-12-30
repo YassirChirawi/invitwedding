@@ -138,7 +138,9 @@ html.locked #page{height:100vh;height:100svh;overflow:hidden}
 @media(hover:hover){.arche:hover img{transform:scale(1.05)}}
 .legende{margin:14px 0 24px;font-style:italic;font-size:1.125rem;line-height:1.4}
 #lieu h2{font-size:3.5rem}
-#lieu address{font-style:normal;margin:10px 0 26px;font-size:1.25rem}
+#lieu address{font-style:normal;margin:10px 0 16px;font-size:1.25rem}
+.voiturier{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:26px;font-size:1.1875rem;font-weight:600;line-height:1.35;color:var(--terre-p)}
+.voiturier svg{width:28px;height:28px;flex:none;color:var(--or-t)}
 
 /* ---------- 5. Programme ---------- */
 #prog{background:var(--terre-p);color:var(--creme);padding-inline:24px}
@@ -520,6 +522,7 @@ footer .mono{animation:flotte 6s ease-in-out infinite alternate}
         <h2 class="script" id="lieu-t" data-t="venueName"></h2>
         <p class="caps" data-t="venueType"></p>
         <address data-t="address"></address>
+        <p class="voiturier" id="voiturier"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 15l2.300-6q.7-2 2.800-2h7.800q2.100 0 2.800 2l2.300 6M5 24v-6q0-3 3-3h16q3 0 3 3v6zM7.500 24v2.500M24.500 24v2.500M13 20.500h6"/><circle cx="9.500" cy="19.500" r="1.300"/><circle cx="22.500" cy="19.500" r="1.300"/></svg><span data-t="valet"></span></p>
         <a class="btn" id="maps" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21.500S5 14.800 5 9.500a7 7 0 0114 0c0 5.300-7 12-7 12z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span data-t="map"></span></a>
       </div>
     </section>
@@ -624,6 +627,7 @@ const CONFIG = {
     city:    { fr: "Témara", ar: "تمارة" },
     caption: { fr: "L’entrée de La Majorelle", ar: "مدخل قاعة لا ماجوريل" },
     alt:     { fr: "Entrée de La Majorelle, salle de fête à Témara", ar: "مدخل لا ماجوريل، قاعة أفراح بتمارة" },
+    valet:   { fr: "Service voiturier sur place", ar: "خدمة ركن السيارات متوفرة بعين المكان" }, // vide ("") = masqué
     mapsUrl: "https://share.google/gn7BlBS0BdhQtNeca"
   },
 
@@ -943,14 +947,14 @@ function setLang(l){
   lang=l; const t=TXT[l], c=CONFIG, h=document.documentElement;
   h.lang=l; h.dir=l==="ar"?"rtl":"ltr";
   const day=`${D.d} ${t.months[D.m-1]} ${D.y}`, hour=t.hour(D.h,D.mi);
-  const dyn={...t,names:c.names[l],fullDate:`${t.days[D.wd]} ${day}`,cityTime:`${c.venue.city[l]} · ${hour}`,venueName:c.venue.name[l],venueType:c.venue.type[l],venueCaption:c.venue.caption[l],address:c.venue.address[l],
+  const dyn={...t,names:c.names[l],fullDate:`${t.days[D.wd]} ${day}`,cityTime:`${c.venue.city[l]} · ${hour}`,venueName:c.venue.name[l],venueType:c.venue.type[l],venueCaption:c.venue.caption[l],address:c.venue.address[l],valet:c.venue.valet?.[l]||"",
     dress:c.dressCode[l],weekday:t.days[D.wd],dayNum:D.d,monthTime:`${t.months[D.m-1]} ${D.y} · ${hour}`,deadline:t.due(`${L.d} ${t.months[L.m-1]} ${L.y}`)};
   $$("[data-t]").forEach(e=>e.textContent=dyn[e.dataset.t]);
   $$("[data-names-ar]").forEach(e=>e.textContent=c.names.ar);
   $("#logo-ar").textContent=c.names.ar; $("#open")?.setAttribute("aria-label",t.open);
   const p2=n=>String(n).padStart(2,"0"); $("#foot-t").textContent=`${c.names.fr} · ${p2(D.d)}.${p2(D.m)}.${D.y}`;
   document.title=`${c.names[l]} · ${day}`;
-  $("#maps").href=c.venue.mapsUrl;
+  $("#maps").href=c.venue.mapsUrl; $("#voiturier").hidden=!dyn.valet;
   $$("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
   $("[data-step='-1']").setAttribute("aria-label",t.less); $("[data-step='1']").setAttribute("aria-label",t.more);
   photo("#ph-venue",c.photos.venue,hallSVG,c.venue.alt[l],t.illVenue);
