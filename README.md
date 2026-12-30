@@ -16,4 +16,4 @@ Ajoutez `?lang=ar` à l'adresse de l'invitation pour l'ouvrir directement en ara
 
 ## Musique
 
-Déposez le morceau sous le nom `musique.mp3` à côté de `index.html`. Départ et volume : `CONFIG.musicStart` (en secondes) et `CONFIG.musicVolume`. Sans fichier, un piano doux est joué.
+Déposez le morceau sous le nom `chanson.mp3` à côté de `index.html`. Départ et volume : `CONFIG.musicStart` (en secondes) et `CONFIG.musicVolume`. Sans fichier, un piano doux est joué.

@@ -679,12 +679,12 @@ const CONFIG = {
   // PHOTO_LIEU (l'escalier) et DESSIN_COUPLE (votre portrait dessiné) sont déjà incorporés à ce fichier.
   photos: { venue: PHOTO_LIEU, couple: DESSIN_COUPLE },
 
-  // Musique : déposez votre fichier sous le nom musique.mp3 à côté de index.html.
-  // La lecture commence à musicStart (201 secondes = 3:21), va jusqu'à la fin puis reprend à musicStart.
-  // Si votre fichier est déjà coupé, mettez musicStart à 0.
+  // Musique : déposez votre fichier sous le nom chanson.mp3 à côté de index.html.
+  // chanson.mp3 est déjà coupé (de 3:21 à la fin du morceau) et tourne en boucle.
+  // Avec un morceau entier, mettez dans musicStart la seconde de départ.
   // Fichier absent ou musicUrl vide = piano doux généré par le navigateur.
-  musicUrl: "musique.mp3",
-  musicStart: 201,
+  musicUrl: "chanson.mp3",
+  musicStart: 0,
   musicVolume: 0.15,   // de 0 à 1 (volume bas)
   pianoVolume: 0.3,
 
