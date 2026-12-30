@@ -106,13 +106,27 @@ html.locked #page{height:100vh;height:100svh;overflow:hidden}
 #cover.go{pointer-events:none;background:none}
 #cover.go .c-doigt{animation:fondu .55s .1s ease both}
 #cover.go .c-coeur{animation:fondu .7s both}
-#cover.go .c-half{animation:chute 1.7s .7s cubic-bezier(.55,.05,.7,.6) both}
-#cover.go .right{animation-delay:.78s}
-#cover.go .c-scene{animation:avance 2.5s .5s cubic-bezier(.4,0,.2,1) both,coverOut .8s 2.2s ease both}
-#cover.go .c-or{animation:fondu .8s 2s both}
+#cover.go .left{animation:tireG 2.2s .7s cubic-bezier(.6,.02,.3,1) both}
+#cover.go .right{animation:tireD 2.2s .7s cubic-bezier(.6,.02,.3,1) both}
+#cover.go .c-scene{animation:avance 3.2s .5s cubic-bezier(.4,0,.2,1) both,coverOut .9s 2.8s ease both}
+#cover.go .c-or{animation:fondu .8s 2.6s both}
+/* Rayons de soleil du repli sans WebGL ; sinon ils sont dessinés avec les rideaux */
+#cover:not(.plat) .c-rayons{display:none}
+.c-rayons{inset:0;opacity:0;will-change:opacity;pointer-events:none}
+/* petite image agrandie : les rayons sont flous, et le téléphone a 25 fois moins à dessiner */
+.c-rayons i{position:absolute;left:50%;top:72%;width:50vmax;height:50vmax;margin:-25vmax;will-change:transform;-webkit-mask:radial-gradient(circle,#000 5%,rgba(0,0,0,.8) 20%,transparent 48%);mask:radial-gradient(circle,#000 5%,rgba(0,0,0,.8) 20%,transparent 48%);
+  background:conic-gradient(from -8deg,rgba(255,250,226,1),transparent 7deg 13deg,rgba(255,246,216,.8) 19deg,transparent 27deg 34deg,rgba(255,250,228,.95) 41deg,transparent 50deg 66deg,rgba(255,238,196,.4) 74deg,transparent 84deg 276deg,rgba(255,238,196,.4) 285deg,transparent 296deg 309deg,rgba(255,250,228,.95) 318deg,transparent 326deg 333deg,rgba(255,246,216,.8) 341deg,transparent 349deg 353deg,rgba(255,250,226,1))}
+.c-rayons i+i{background:conic-gradient(from 5deg,transparent,rgba(255,250,230,.5) 6deg,transparent 12deg 22deg,rgba(255,243,210,.5) 30deg,transparent 38deg 322deg,rgba(255,243,210,.5) 331deg,transparent 338deg 347deg,rgba(255,250,230,.5) 354deg,transparent)}
+#cover.go .c-rayons{animation:soleilEntre 3.1s .75s ease-in-out both}
+#cover.go .c-rayons i{animation:gerbe 3.1s .75s cubic-bezier(.3,.1,.3,1) both}
+#cover.go .c-rayons i+i{animation-name:gerbe2}
+@keyframes soleilEntre{0%{opacity:0}30%{opacity:.8}50%{opacity:1}72%{opacity:1}100%{opacity:0}}
+@keyframes gerbe{from{transform:scale(.6,3.5)}to{transform:rotate(7deg) scale(5)}}
+@keyframes gerbe2{from{transform:scale(.5,4)}to{transform:rotate(-8deg) scale(5.5)}}
 @keyframes fondu{to{opacity:0}}
 @keyframes avance{from{transform:scale(1.12)}to{transform:none}}
-@keyframes chute{to{transform:translateY(108%)}}
+@keyframes tireG{to{transform:translateX(-104%) scaleX(.8)}}
+@keyframes tireD{to{transform:translateX(104%) scaleX(.8)}}
 @keyframes coverOut{to{opacity:0;visibility:hidden}}
 
 /* ---------- 2. Prénoms ---------- */
@@ -302,8 +316,8 @@ footer .mono{overflow:visible;width:164px;height:164px;margin:0 auto 14px}
 .c-reflet{inset:-10% -60%;background:linear-gradient(112deg,transparent 42%,rgba(255,252,244,.62) 50%,transparent 58%);animation:reflet 7s 1s cubic-bezier(.45,0,.4,1) infinite backwards}
 @keyframes reflet{from{transform:translateX(-62%)}55%,to{transform:translateX(62%)}}
 #cover.go .c-reflet{animation:fondu .3s both}
-.c-aurore{left:50%;top:78%;width:240px;height:240px;margin:-120px;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,250,232,.95),rgba(255,231,184,.55) 18%,transparent 46%)}
-#cover.go .c-aurore{animation:aurore 2.2s 1.1s ease-out both}
+.c-aurore{left:50%;top:72%;width:240px;height:240px;margin:-120px;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,250,232,.95),rgba(255,231,184,.55) 18%,transparent 46%)}
+#cover.go .c-aurore{animation:aurore 2.7s .8s ease-out both}
 @keyframes aurore{from{transform:scale(.4);opacity:0}45%{opacity:.95}to{transform:scale(6);opacity:0}}
 .c-or{inset:0}
 .c-or i{position:absolute;left:var(--x);bottom:-8px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff3cf,#d9a950 55%,transparent 72%);animation:monte var(--t) var(--w) linear infinite backwards}
@@ -480,6 +494,7 @@ footer .mono{animation:flotte 6s ease-in-out infinite alternate}
       <span class="c-reflet" aria-hidden="true"></span>
       <svg class="c-coeur" viewBox="0 0 200 230" aria-hidden="true"><path d="M138 222C122 190 108 168 100 156C60 120 14 96 14 54C14 10 78 4 100 48C122 4 186 10 186 54C186 96 140 120 100 156C92 168 78 190 62 222" fill="none" stroke="#DB8488" stroke-width="13" stroke-linejoin="round"/></svg>
       <canvas id="c-voile" aria-hidden="true"></canvas>
+      <span class="c-rayons" aria-hidden="true"><i></i><i></i></span>
       <span class="c-doigt" aria-hidden="true"><i></i><svg viewBox="0 0 48 60"><path d="M18 4a5 5 0 0 1 5 5v17l1-1a4.500 4.500 0 0 1 8 1.500a4.500 4.500 0 0 1 7.500 2a4.300 4.300 0 0 1 6.500 4V43c0 9-6 15-15 15h-4c-6 0-9.500-3-12.500-8L5 37.500c-2.500-4.500 3-8 6.200-4.500L13 35.500V9a5 5 0 0 1 5-5z" fill="#FFFAF3" stroke="#9C5A3C" stroke-width="1.800" stroke-linejoin="round"/><path d="M24 26v8M32 27.500v6.500M39.500 30v5" fill="none" stroke="#9C5A3C" stroke-width="1.400" stroke-linecap="round"/></svg></span>
     </button>
   </div>
@@ -689,8 +704,8 @@ const CONFIG = {
   // Fichier absent ou musicUrl vide = piano doux généré par le navigateur.
   musicUrl: "chanson.mp3",
   musicStart: 0,
-  musicVolume: 0.15,   // de 0 à 1 (volume bas)
-  pianoVolume: 0.3,
+  musicVolume: 0.07,   // de 0 à 1 (volume bas)
+  pianoVolume: 0.15,
 
   // URL de l'application Web Google Apps Script (se termine par /exec)
   rsvpEndpoint: "https://script.google.com/macros/s/AKfycbz_ExA24GiEh3P_qOIACfvNcZSHscY6gZkol3n8_pG_granQruBQmnwqe0kfccExzoP7w/exec"
@@ -1004,35 +1019,39 @@ $("#music").onclick=Music.toggle;
 
 /* ================= Voiles et ruban : simulation de tissu (WebGL) =================
    Unité : la largeur de l'écran. Les voiles sont deux nappes de points tenues en haut ;
-   le ruban en cœur est une chaîne de points. Au clic, les attaches lâchent une à une. */
+   le ruban en cœur est une chaîne de points. Au clic, le cœur se dénoue,
+   puis les rideaux coulissent vers les bords et laissent entrer le soleil. */
 const Voile=(()=>{
-  const NX=22, NY=36, NR=120, G=3, H=1/60, DENOUE=.95, LARGEUR=.047;
-  let cv,gl,prog,loc,buf={},tex,a=2,panels=[],rib,T=0,go=-1,raf=0,last=0,hp=1/60,fini=null,pret=false;
+  const NX=22, NY=36, NR=120, G=3, H=1/60, DENOUE=.8, OUVRE=2.3, LARGEUR=.047;
+  let cv,gl,prog,loc,buf={},tex,a=2,panels=[],rib,jour,T=0,go=-1,raf=0,last=0,hp=1/60,fini=null,pret=false;
   const VS=`attribute vec3 p;attribute vec3 n;attribute vec2 t;uniform float a;uniform vec3 d;varying vec3 vn;varying vec2 vt;
     void main(){float w=1.-(p.z+d.z)/2.4;vec2 q=vec2(p.x+d.x-.5,p.y+d.y-.5*a);gl_Position=vec4(q.x*2.,-q.y*2./a,-(p.z+d.z)*.5*w,w);vn=n;vt=t;}`;
-  const FS=`precision mediump float;varying vec3 vn;varying vec2 vt;uniform sampler2D s;uniform float m;uniform float o;
+  const FS=`precision mediump float;varying vec3 vn;varying vec2 vt;uniform sampler2D s;uniform float sol;uniform vec3 g;uniform float m;uniform float o;
     void main(){vec3 n=normalize(vn);if(n.z<0.)n=-n;vec3 l=normalize(vec3(-.42,-.5,.76));float k=dot(n,l);vec3 c;
       if(m<.5){c=texture2D(s,vt).rgb;float e=smoothstep(.62,1.,k);c*=mix(vec3(.86,.76,.76),vec3(1.07,1.05,1.03),smoothstep(.1,.95,k));c+=vec3(.10,.085,.06)*e*e;
-        float b=min(1.-vt.x,vt.y*2.2);c=mix(c,mix(vec3(.90,.72,.45),vec3(1.,.93,.74),smoothstep(.4,1.,k)),smoothstep(.014,.008,b)*.75);gl_FragColor=vec4(c,1.)*o;}
+        float b=min(1.-vt.x,vt.y*2.2);c=mix(c,mix(vec3(.90,.72,.45),vec3(1.,.93,.74),smoothstep(.4,1.,k)),smoothstep(.014,.008,b)*.75);c+=vec3(.13,.115,.09)*sol*smoothstep(.35,1.,vt.x);gl_FragColor=vec4(min(c,1.),1.)*o;}
       else if(m<1.5){float h=pow(max(dot(n,normalize(vec3(-.25,-.35,.9))),0.),22.);c=mix(vec3(.80,.42,.45),vec3(.95,.62,.62),smoothstep(.15,.95,k));c+=vec3(.34,.30,.27)*h;
         c+=.008*sin(vt.y*46.);float b=min(vt.y,1.-vt.y);c=mix(c,vec3(.97,.83,.60),smoothstep(.10,.05,b)*.85);gl_FragColor=vec4(c,1.);}
+      else if(m>2.5){vec2 q=vt-vec2(.5,g.z);float r=length(q),h=atan(q.x,-q.y);
+        float k=pow(.5+.5*cos(h*9.+g.x),4.)*.75+pow(.5+.5*cos(h*17.-g.x*1.7+.8),6.)*.55+pow(.5+.5*cos(h*5.-g.x*.6),9.)*.35;
+        k*=exp(-pow(abs(h)/(.12+1.35*g.y),4.))*smoothstep(.03,.22,r)*exp(-r*.75);k+=.75*exp(-r*r*(26.-14.*g.y));
+        k=min(k*o,.92);gl_FragColor=vec4(vec3(1.,.972,.88)*k,k);}
       else{float b=smoothstep(0.,.42,min(vt.y,1.-vt.y));float q=b*o;gl_FragColor=vec4(vec3(.55,.24,.22)*q,q);}}`;
 
   function panneau(cote){ // cote : -1 à gauche, 1 à droite. u=0 bord extérieur, u=1 bord intérieur
-    const n=NX*NY,p=new Float32Array(n*3),q=new Float32Array(n*3),r=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),lache=new Float32Array(n).fill(1e9),C=[],L=[];
+    const n=NX*NY,p=new Float32Array(n*3),q=new Float32Array(n*3),r=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),C=[],L=[];
     const haut=-.07,bas=a+.16;
     for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){ const k=j*NX+i,u=i/(NX-1),v=j/(NY-1);
       const pli=Math.sin(u*31+cote*.7)*.016+Math.sin(u*13+1.3+v*1.2)*.013;
       const x=cote<0?-.09+u*.625:1.09-u*.625, y=haut+v*(bas-haut), pince=Math.exp(-Math.pow((y-a*.45)/(.22),2))*u*u;
       p[k*3]=x; p[k*3+1]=y; p[k*3+2]=pli*(1-.35*pince)+(cote<0?.012:-.004)*u; uv[k*2]=u; uv[k*2+1]=v;
-      if(j===0) lache[k]=DENOUE+.05+.55*Math.pow(1-u,1.15)+.05*Math.sin(i*1.9+cote); // les attaches du centre lâchent les premières
     }
     r.set(p); q.set(p);
     const lie=(x,y,s)=>{ C.push(x,y); L.push(Math.hypot(p[x*3]-p[y*3],p[x*3+1]-p[y*3+1],p[x*3+2]-p[y*3+2]),s) };
     for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){ const k=j*NX+i; if(j<NY-1) lie(k,k+NX,.5); if(i<NX-1) lie(k,k+1,.42); if(i<NX-1&&j<NY-1) (i+j)%2?lie(k,k+NX+1,.16):lie(k+1,k+NX,.16);
       if(j<NY-2) lie(k,k+2*NX,.3); if(i<NX-2) lie(k,k+2,.3); if(j<NY-4) lie(k,k+4*NX,.2); if(i<NX-4) lie(k,k+4,.12); } // les liens longs donnent des plis amples
     const I=[]; for(let j=0;j<NY-1;j++)for(let i=0;i<NX-1;i++){ const k=j*NX+i; I.push(k,k+1,k+NX,k+1,k+NX+1,k+NX) }
-    return {cote,n,p,q,r,nor,uv,lache,C:new Uint16Array(C),L:new Float32Array(L.filter((_,i)=>i%2===0)),K:new Float32Array(L.filter((_,i)=>i%2)),libre:new Float32Array(n).fill(1),I:new Uint16Array(I),b:null};
+    return {cote,n,p,q,r,nor,uv,C:new Uint16Array(C),L:new Float32Array(L.filter((_,i)=>i%2===0)),K:new Float32Array(L.filter((_,i)=>i%2)),libre:new Float32Array(n).fill(1),I:new Uint16Array(I),b:null};
   }
   function normales(P){ const {p,nor}=P; for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){ const k=j*NX+i,l=(i?k-1:k)*3,m=(i<NX-1?k+1:k)*3,h=(j?k-NX:k)*3,b=(j<NY-1?k+NX:k)*3;
     const ax=p[m]-p[l],ay=p[m+1]-p[l+1],az=p[m+2]-p[l+2],bx=p[b]-p[h],by=p[b+1]-p[h+1],bz=p[b+2]-p[h+2];
@@ -1056,24 +1075,27 @@ const Voile=(()=>{
       const c=Math.cos(f),s=Math.sin(f),w=LARGEUR/2*(1-.12*Math.cos(u*Math.PI*2)); const wx=nx*c,wy=ny*c,wz=s, k=i*6, o=i*3;
       v[k]=p[o]-wx*w; v[k+1]=p[o+1]-wy*w; v[k+2]=p[o+2]-wz*w; v[k+3]=p[o]+wx*w; v[k+4]=p[o+1]+wy*w; v[k+5]=p[o+2]+wz*w;
       const ax=y*wz-z*wy,ay=z*wx-x*wz,az=x*wy-y*wx; nor[k]=nor[k+3]=ax; nor[k+1]=nor[k+4]=ay; nor[k+2]=nor[k+5]=az; } }
-  const depart=u=>.08+.78*Math.pow(1-Math.abs(u-.5)*2,.8); // le nœud se défait des extrémités vers le creux du cœur
+  const doux=x=>{ x=x<0?0:x>1?1:x; return x*x*x*(x*(x*6-15)+10) };
+  const depart=u=>.06+.62*Math.pow(1-Math.abs(u-.5)*2,.8); // le nœud se défait des extrémités vers le creux du cœur
   const DEP=Float32Array.from({length:NR},(_,i)=>depart(i/(NR-1)));
 
   function pas(h){ T+=h; const hv=hp; hp=h; // hv : durée du pas précédent, pour des vitesses justes quel que soit l'écran
     const t=go<0?-1:T-go, h2=h*h;
-    for(const P of panels){ const {p,q,r,nor,lache,C,L,K,libre,cote}=P, tenu=t<DENOUE;
-      for(let k=0;k<P.n;k++){ const o=k*3, u=(k%NX)/(NX-1);
-        if(k<NX&&t<lache[k]){ libre[k]=0; p[o]=q[o]=r[o]; p[o+1]=q[o+1]=r[o+1]; p[o+2]=q[o+2]=r[o+2]; continue }
-        libre[k]=1; const vx=(p[o]-q[o])/hv,vy=(p[o+1]-q[o+1])/hv,vz=(p[o+2]-q[o+2])/hv, y=p[o+1], x=p[o];
-        // air : léger souffle au repos, tourbillons pendant la chute, frottement surtout face au tissu
-        const f=tenu?.10:.42, wx=f*.5*Math.sin(y*3.1+T*1.7+cote), wz=f*(Math.sin(x*3.6+T*1.15+cote*2)*.6+Math.sin(y*2.7-T*1.7+x*2)*.6);
-        const rx=vx-wx,ry=vy,rz=vz-wz, nx=nor[o],ny=nor[o+1],nz=nor[o+2], vn=(rx*nx+ry*ny+rz*nz)*(tenu?1.6:3.4), d=tenu?1.1:.42;
-        let ax=-vn*nx-d*rx, ay=(tenu?.35:G)-vn*ny-d*ry, az=-vn*nz-d*rz-(tenu?0:p[o+2]*1.5);
-        if(tenu){ const s=10+150*u*u*u; ax+=(r[o]-x)*s; ay+=(r[o+1]-y)*6; az+=(r[o+2]-p[o+2])*(5+30*u*u) }
-        q[o]=x; q[o+1]=y; q[o+2]=p[o+2]; p[o]+=vx*h+ax*h2; p[o+1]+=vy*h+ay*h2; p[o+2]+=vz*h+az*h2;
-      }
-      for(let it=tenu?1:3;it--;) for(let c=0,m=L.length;c<m;c++){ const ka=C[2*c],kb=C[2*c+1],A=libre[ka],B=libre[kb],w=A+B; if(w===0) continue;
-        const i=ka*3,j=kb*3,dx=p[j]-p[i],dy=p[j+1]-p[i+1],dz=p[j+2]-p[i+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)+1e-6,l=L[c],g=(d-l)/d*(d>l?K[c]:K[c]*.5)/w,ga=g*A,gb=g*B;
+    for(const P of panels){ const {p,q,r,nor,C,L,K,libre,cote}=P, tenu=t<DENOUE, mou=tenu?.5:.03; // en s'ouvrant, le tissu se plisse sans résister
+      for(let j=0;j<NY;j++){ // chaque rangée suit la tringle avec un léger retard : le bas traîne, comme un vrai rideau
+        const w=j/(NY-1), e=doux((t-DENOUE-.34*w)/OUVRE), serre=1-.70*e, part=.24*e*e, raide=tenu?0:95-60*w;
+        for(let i=0;i<NX;i++){ const k=j*NX+i,o=k*3,u=i/(NX-1), bord=cote<0?-.09:1.09, cx=bord+(r[o]-bord)*serre+cote*part, cz=r[o+2]*(1+1.9*e);
+          if(j===0){ libre[k]=0; q[o]=p[o]=cx; q[o+1]=p[o+1]=r[o+1]; q[o+2]=p[o+2]=cz; continue }
+          const x=p[o],y=p[o+1],z=p[o+2],vx=(x-q[o])/hv,vy=(y-q[o+1])/hv,vz=(z-q[o+2])/hv;
+          // air : léger souffle au repos, un peu plus d'ampleur quand le rideau file
+          const f=tenu?.10:.30, wx=f*.5*Math.sin(y*3.1+T*1.7+cote), wz=f*(Math.sin(x*3.6+T*1.15+cote*2)*.6+Math.sin(y*2.7-T*1.7+x*2)*.6);
+          const rx=vx-wx,rz=vz-wz,nx=nor[o],ny=nor[o+1],nz=nor[o+2],vn=(rx*nx+vy*ny+rz*nz)*1.6,d=tenu?1.1:3.2;
+          let ax=-vn*nx-d*rx, ay=.35-vn*ny-1.4*vy, az=-vn*nz-d*rz;
+          if(tenu){ ax+=(r[o]-x)*(10+150*u*u*u); az+=(r[o+2]-z)*(5+30*u*u) } else { ax+=(cx-x)*raide; az+=(cz-z)*raide*.6 }
+          ay+=(r[o+1]-y)*6;
+          q[o]=x; q[o+1]=y; q[o+2]=z; p[o]=x+vx*h+ax*h2; p[o+1]=y+vy*h+ay*h2; p[o+2]=z+vz*h+az*h2; } }
+      for(let it=tenu?1:2;it--;) for(let c=0,m=L.length;c<m;c++){ const ka=C[2*c],kb=C[2*c+1],A=libre[ka],B=libre[kb],w=A+B; if(w===0) continue;
+        const i=ka*3,j=kb*3,dx=p[j]-p[i],dy=p[j+1]-p[i+1],dz=p[j+2]-p[i+2],d=Math.sqrt(dx*dx+dy*dy+dz*dz)+1e-6,l=L[c],g=(d-l)/d*(d>l?K[c]:K[c]*mou)/w,ga=g*A,gb=g*B;
         p[i]+=dx*ga;p[i+1]+=dy*ga;p[i+2]+=dz*ga;p[j]-=dx*gb;p[j+1]-=dy*gb;p[j+2]-=dz*gb; }
       normales(P);
     }
@@ -1090,15 +1112,16 @@ const Voile=(()=>{
   function trace(o,pos,mode,op,dx,dy,dz,envoi=true){ const at=(b,l,n,d)=>{ gl.bindBuffer(gl.ARRAY_BUFFER,b); if(d) gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0) };
     at(o.b.p,loc.p,3,envoi&&pos); at(o.b.n,loc.n,3,envoi&&o.nor); at(o.b.t,loc.t,2); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.b.i); gl.uniform1f(loc.m,mode); gl.uniform1f(loc.o,op); gl.uniform3f(loc.d,dx,dy,dz); gl.drawElements(gl.TRIANGLES,o.I.length,gl.UNSIGNED_SHORT,0); }
   function dessine(){ gl.viewport(0,0,cv.width,cv.height); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.uniform1f(loc.a,a); gl.enable(gl.DEPTH_TEST);
-    const t=go<0?0:T-go, op=1-.09*Math.min(1,Math.max(0,(t-DENOUE)/.7)); for(const P of panels) trace(P,P.p,0,op,0,0,0);
+    const t=go<0?0:T-go, op=1-.05*doux((t-DENOUE)/OUVRE); gl.uniform1f(loc.sol,doux((t-DENOUE+.1)/1.1)); for(const P of panels) trace(P,P.p,0,op,0,0,0);
+    const s=t-DENOUE, lum=doux(s/1.5)*(1-doux((s-1.75)/1.25)); if(lum>0){ gl.disable(gl.DEPTH_TEST); gl.uniform3f(loc.g,s*.32,doux(s/2),a*.715); trace(jour,jour.p,3,lum,0,0,0) } // le soleil entre par l'ouverture
     bande(); gl.disable(gl.DEPTH_TEST); trace(rib,rib.v,2,.30*Math.max(0,1-t/DENOUE),.010,.017,0); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); trace(rib,rib.v,1,1,0,0,0,false); }
-  function taille(){ const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2); if(!w||!h) return; cv.width=w*d; cv.height=h*d; a=h/w; panels=[panneau(1),panneau(-1)]; rib=ruban(); [...panels,rib].forEach(objet); panels.forEach(normales); for(let i=0;i<60;i++) pas(H); dessine(); }
-  function tombe({p}){ for(let i=1;i<p.length;i+=3) if(p[i]<a+.03) return false; return true }
+  function taille(){ const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(devicePixelRatio||1,2); if(!w||!h) return; cv.width=w*d; cv.height=h*d; a=h/w; panels=[panneau(1),panneau(-1)]; rib=ruban(); jour={p:new Float32Array([0,0,0,1,0,0,0,a,0,1,a,0]),nor:new Float32Array(12).fill(1),uv:new Float32Array([0,0,1,0,0,a,1,a]),I:new Uint16Array([0,1,2,1,3,2])}; [...panels,rib,jour].forEach(objet); panels.forEach(normales); for(let i=0;i<60;i++) pas(H); dessine(); }
+  function sorti({p}){ for(let i=1;i<p.length;i+=3) if(p[i-1]>-.02&&p[i-1]<1.02) return false; return true }
   function image(t){ raf=requestAnimationFrame(image); if(go<0&&t-last<30) return; let dt=Math.min(.034,Math.max(.004,(t-last)/1000||H)); last=t; if(go>=0&&dt>.026){ pas(dt/2); dt/=2 } pas(dt); dessine();
-    if(go>=0&&(T-go>4||(T-go>1.6&&panels.every(tombe)))){ cancelAnimationFrame(raf); raf=0; const f=fini; fini=null; f&&f() } }
+    if(go>=0&&(T-go>4||(T-go>DENOUE+3.02&&panels.every(sorti)))){ cancelAnimationFrame(raf); raf=0; const f=fini; fini=null; f&&f() } }
   function init(img){ cv=$("#c-voile"); try{ gl=cv.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:true}) }catch(e){} if(!gl) return false;
     const sh=(t,s)=>{ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o); return o }; prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(prog); if(!gl.getProgramParameter(prog,gl.LINK_STATUS)) return false; gl.useProgram(prog);
-    loc={p:gl.getAttribLocation(prog,"p"),n:gl.getAttribLocation(prog,"n"),t:gl.getAttribLocation(prog,"t")}; for(const u of ["a","d","m","o","s"]) loc[u]=gl.getUniformLocation(prog,u);
+    loc={p:gl.getAttribLocation(prog,"p"),n:gl.getAttribLocation(prog,"n"),t:gl.getAttribLocation(prog,"t")}; for(const u of ["a","d","m","o","s","sol","g"]) loc[u]=gl.getUniformLocation(prog,u);
     tex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
     taille(); pret=true; addEventListener("resize",()=>{ if(go<0&&pret&&cv.isConnected) taille() });
@@ -1116,7 +1139,7 @@ function openVeil(){
   $("#music").hidden=false;
   const simule=!calm&&Voile.pret; let voilesTombes=false; if(simule) Voile.lacher(()=>{ if(voilesTombes||!Voile.pret) cover.remove(); else voilesTombes=true });
   const heroItems=$$("#hero .rv"); heroItems.forEach((e,i)=>e.style.setProperty("--dl",i*.09+"s"));
-  const T=calm?[0,100]:[2150,3000];
+  const T=calm?[0,100]:[2750,3700];
   setTimeout(()=>heroItems.forEach(e=>e.classList.add("in")),T[0]);
   setTimeout(()=>{ document.documentElement.classList.remove("locked"); $("#page").inert=false; $("#foot").inert=false; if(!simule||!Voile.pret||voilesTombes) cover.remove(); else voilesTombes=true; $("#noms").focus({preventScroll:true}); watch(); drawSteps(); petals(); },T[1]);
 }
